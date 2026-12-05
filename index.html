@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Absolute Cinema: now showing and online tickets</title>
+  <meta name="description" content="Absolute Cinema in Baku: Standard 2D, 3D, 4DX and VIP halls, seat selection and ticket payment in manats.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Absolute Cinema, back to top">
+        <svg class="logo-mark" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+          <rect x="3" y="7" width="38" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="6.5" y="11" width="3" height="4" fill="currentColor"/>
+          <rect x="6.5" y="20" width="3" height="4" fill="currentColor"/>
+          <rect x="6.5" y="29" width="3" height="4" fill="currentColor"/>
+          <rect x="34.5" y="11" width="3" height="4" fill="currentColor"/>
+          <rect x="34.5" y="20" width="3" height="4" fill="currentColor"/>
+          <rect x="34.5" y="29" width="3" height="4" fill="currentColor"/>
+          <circle cx="22" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="22" cy="22" r="2.8" fill="#9e2b32"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Absolute</span>
+          <span class="logo-sub">Cinema</span>
+        </span>
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#afisha">Now showing</a>
+        <a href="#hall">Seat selection</a>
+        <a href="#formats">Our halls</a>
+        <a href="#rules">Visitor rules</a>
+        <a href="#contacts">Contacts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="banner" aria-labelledby="bannerTitle">
+      <div class="container banner-inner">
+        <div class="banner-text">
+          <span class="banner-badge">NEW RELEASE</span>
+          <h2 id="bannerTitle">44 Days</h2>
+          <p class="banner-meta">Historical Drama, War. 112 min. 16+</p>
+          <p class="banner-desc">A historical war drama about the 44-day Patriotic War of autumn 2020, when Azerbaijan liberated its territories in Karabakh. The film follows the soldiers at the front and the families waiting for them at home.</p>
+          <div class="banner-actions">
+            <div class="badges"><span class="badge">2D</span><span class="badge">VIP</span></div>
+            <button class="btn btn-primary" id="bookFeatured">Book Tickets</button>
+          </div>
+        </div>
+        <figure class="banner-poster">
+          <!-- 44 Days -->
+          <img src="hero44.jpg" alt="Poster of 44 Days">
+        </figure>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Absolute Cinema: four halls, one fixed price per hall</h1>
+          <p>Every seat in a hall costs the same, so you choose the hall first and the best view second. Pick a showtime, mark your seats on the hall map and get your ticket code right after payment.</p>
+          <a href="#afisha" class="btn btn-primary">See what is on</a>
+        </div>
+        <dl class="price-panel">
+          <div><dt>Standard 2D Hall, any seat</dt><dd>8 AZN</dd></div>
+          <div><dt>3D Hall, any seat</dt><dd>12 AZN</dd></div>
+          <div><dt>4DX Hall, any seat</dt><dd>18 AZN</dd></div>
+          <div><dt>VIP Hall, any seat</dt><dd>50 AZN</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="afisha">
+      <div class="container">
+        <h2>Now showing</h2>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter by hall type">
+            <button class="chip active" data-format="all" aria-pressed="true">All</button>
+            <button class="chip" data-format="2D" aria-pressed="false">2D</button>
+            <button class="chip" data-format="3D" aria-pressed="false">3D</button>
+            <button class="chip" data-format="4DX" aria-pressed="false">4DX</button>
+            <button class="chip" data-format="VIP" aria-pressed="false">VIP</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Search by film title</span>
+            <input type="search" id="search" placeholder="Search by title" autocomplete="off">
+          </label>
+        </div>
+        <div class="films" id="films"></div>
+        <p class="empty" id="filmsEmpty" hidden>Nothing found. Change your search or pick another hall type.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hall">
+      <div class="container">
+        <h2>Seat selection</h2>
+        <p class="hint" id="hallEmpty">Pick a film and a showtime in the listings, and the hall map will appear here.</p>
+        <div class="booking" id="hallContent" hidden>
+          <div class="booking-main">
+            <div class="session-info">
+              <h3 id="hallTitle"></h3>
+              <p id="hallMeta"></p>
+              <span class="hall-badge" id="hallBadge"></span>
+            </div>
+            <div class="picker" id="sessionPicker"></div>
+            <ul class="legend" id="legend"></ul>
+            <div class="hall-scroll">
+              <div class="hall">
+                <div class="screen">Screen</div>
+                <div class="seat-map" id="seatMap"></div>
+              </div>
+            </div>
+          </div>
+          <aside class="cart" aria-label="Ticket cart">
+            <h3>Your tickets</h3>
+            <div class="cart-film" id="cartFilm"></div>
+            <ul class="cart-list" id="cartList"></ul>
+            <p class="cart-empty" id="cartEmpty">No seats selected yet. Click an available seat on the map.</p>
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="cartTotal">0 AZN</strong>
+            </div>
+            <button class="btn btn-primary btn-block" id="payBtn" disabled>Pay for tickets</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formats">
+      <div class="container">
+        <h2>Our halls</h2>
+        <div class="format-grid">
+          <article class="format-card">
+            <h3>Standard 2D</h3>
+            <p class="format-price">8 AZN per seat</p>
+            <p>A classic screening on a large screen with Dolby Digital sound. The hall has 8 rows of 12 seats with compact seating. It works well for dramas and comedies, and it has the most affordable tickets.</p>
+          </article>
+          <article class="format-card">
+            <h3>3D</h3>
+            <p class="format-price">12 AZN per seat</p>
+            <p>A large hall with 9 rows of 14 seats and a central aisle. Polarized glasses are handed out at the entrance and included in the price. The depth shows best in large-scale films with deep shots.</p>
+          </article>
+          <article class="format-card">
+            <h3>4DX</h3>
+            <p class="format-price">18 AZN per seat</p>
+            <p>Seats sit on moving platforms in pairs, 6 rows of 8 seats. They tilt and vibrate with the scene, while wind, fog, water spray and scents fill the hall. Not recommended for children under 7 or pregnant women.</p>
+          </article>
+          <article class="format-card">
+            <h3>VIP</h3>
+            <p class="format-price">50 AZN per seat</p>
+            <p>A private hall with only 5 rows of 6 wide armchairs and generous space between them. Quiet, uncrowded and comfortable for long films. The price is the same for every armchair.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rules">
+      <div class="container">
+        <h2>Visitor rules</h2>
+        <ul class="rules">
+          <li>Arrive at least 15 minutes before the showtime: the ticket code is checked at the entrance.</li>
+          <li>The age rating is shown for every film. Viewers under the rating are not admitted, even with a ticket.</li>
+          <li>Food and drinks can be bought at the cinema bar. Alcohol and food from outside are not allowed in the halls.</li>
+          <li>Phones must be on silent mode. Filming the screen is prohibited.</li>
+          <li>Latecomers are admitted within 10 minutes after the ad block starts. After that, entry is closed.</li>
+          <li>A ticket can be returned no later than 2 hours before the showtime.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="#top" class="logo" aria-label="Absolute Cinema, back to top">
+          <svg class="logo-mark" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+            <rect x="3" y="7" width="38" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="6.5" y="11" width="3" height="4" fill="currentColor"/>
+            <rect x="6.5" y="20" width="3" height="4" fill="currentColor"/>
+            <rect x="6.5" y="29" width="3" height="4" fill="currentColor"/>
+            <rect x="34.5" y="11" width="3" height="4" fill="currentColor"/>
+            <rect x="34.5" y="20" width="3" height="4" fill="currentColor"/>
+            <rect x="34.5" y="29" width="3" height="4" fill="currentColor"/>
+            <circle cx="22" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="22" cy="22" r="2.8" fill="#9e2b32"/>
+          </svg>
+          <span class="logo-text">
+            <span class="logo-name">Absolute</span>
+            <span class="logo-sub">Cinema</span>
+          </span>
+        </a>
+        <p>A city cinema with Standard 2D, 3D, 4DX and VIP halls. Screenings start at 10:00 and run until the last late show.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#afisha">Now showing</a></li>
+          <li><a href="#hall">Seat selection</a></li>
+          <li><a href="#formats">Our halls</a></li>
+          <li><a href="#rules">Visitor rules</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <address>
+          <p>42 Nizami Street, Baku</p>
+          <p><a href="tel:+994120000000">+994 12 000 00 00</a></p>
+          <p><a href="mailto:info@absolute-cinema.az">info@absolute-cinema.az</a></p>
+          <p>Box office: daily 9:30 to 23:30</p>
+        </address>
+      </div>
+      <div class="footer-col">
+        <h4>Legal information</h4>
+        <ul class="legal-list">
+          <li><button class="link-btn" data-doc="terms">Terms of Use</button></li>
+          <li><button class="link-btn" data-doc="privacy">Privacy Policy</button></li>
+          <li><button class="link-btn" data-doc="refund">Ticket Refund Policy</button></li>
+          <li><button class="link-btn" data-doc="offer">Public Offer</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Absolute Cinema. All prices are in Azerbaijani manats (AZN).</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="checkoutModal" aria-labelledby="checkoutTitle">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <div id="checkoutForm">
+      <h3 id="checkoutTitle">Checkout</h3>
+      <p class="modal-summary" id="checkoutSummary"></p>
+      <form id="payForm" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <span class="error" id="nameError"></span>
+        </div>
+        <div class="field">
+          <label for="contact">Email or phone</label>
+          <input type="text" id="contact" name="contact" autocomplete="email" placeholder="name@mail.az or +994 50 000 00 00">
+          <span class="error" id="contactError"></span>
+        </div>
+        <div class="field field-check">
+          <input type="checkbox" id="agree">
+          <label for="agree">I accept the Public Offer and the Ticket Refund Policy</label>
+          <span class="error" id="agreeError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="confirmBtn">Confirm and pay</button>
+      </form>
+    </div>
+    <div id="checkoutDone" hidden>
+      <h3>Booking confirmed</h3>
+      <p id="doneText"></p>
+      <div class="ticket-code" id="ticketCode"></div>
+      <p class="modal-summary" id="doneDetails"></p>
+      <button class="btn btn-primary btn-block" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="legalModal" aria-labelledby="legalTitle">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <h3 id="legalTitle"></h3>
+    <div class="legal-body" id="legalBody"></div>
+    <button class="btn btn-secondary" data-close>Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
